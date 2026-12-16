@@ -28,10 +28,9 @@ class InventoryPage(BasePage):
         return [item.text for item in self.elements(self.PRICES)]
 
     def _card(self, product_name):
-        def find_card(driver):
-            return next((card for card in driver.find_elements(*self.CARDS)
-                         if card.find_element(*self.NAMES).text == product_name), False)
-        return self.wait.until(find_card)
+        locator = (By.XPATH,
+                   f"//div[@class='inventory_item'][.//div[@class='inventory_item_name' and normalize-space()='{product_name}']]")
+        return self.wait.until(EC.visibility_of_element_located(locator))
 
     def add_product(self, product_name):
         before = self.cart_count()

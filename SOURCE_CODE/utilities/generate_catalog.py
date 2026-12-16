@@ -38,6 +38,8 @@ CASES = [
 ("TC-CART-006","Cart","Remove all products","First two products","Cart becomes empty."),
 ("TC-CART-007","Cart","Continue shopping","One selected product","Inventory page opens."),
 ("TC-CART-008","Cart","Proceed to checkout","One selected product","Checkout information page opens."),
+("TC-CART-009","Cart","Browser back from cart","One selected product","Inventory page opens."),
+("TC-CART-010","Cart","Cart contents persist after browser back","One selected product","Cart item and badge remain after returning to inventory and reopening cart."),
 ("TC-CHK-001","Checkout","Submit valid customer information","Ada / Lovelace / 10001","Overview page opens."),
 ("TC-CHK-002","Checkout","Empty first name","blank / Lovelace / 10001","First-name validation appears."),
 ("TC-CHK-003","Checkout","Empty last name","Ada / blank / 10001","Last-name validation appears."),
@@ -65,6 +67,10 @@ CASES = [
 ]
 HEADERS = ["Test Case ID", "Module", "Test Scenario", "Preconditions", "Test Data",
            "Test Steps", "Expected Result", "Actual Result", "Status", "Remarks"]
+CASE_STEPS = {
+    "TC-CART-009": "Open cart from inventory; use browser Back; verify the inventory page.",
+    "TC-CART-010": "Add item; open cart; go Back; verify badge; reopen cart; verify item remains.",
+}
 STEPS = {
     "Login": "Open login page; enter data; submit; inspect route or validation.",
     "Inventory": "Log in; inspect products or perform named sort/cart action; assert result.",
@@ -82,5 +88,6 @@ with OUTPUT.open("w", newline="", encoding="utf-8") as stream:
                    if test_id in {"TC-LOGIN-008","TC-LOGIN-009","TC-LOGIN-010","TC-LOGIN-011"}
                    else "Outcome is populated from JUnit XML after execution.")
         writer.writerow([test_id, module, scenario, "Fresh Chrome session; SauceDemo reachable.",
-                         data, STEPS[module], expected, "Pending execution", "NOT RUN", remarks])
+                         data, CASE_STEPS.get(test_id, STEPS[module]), expected,
+                         "Pending execution", "NOT RUN", remarks])
 print(f"Wrote {len(CASES)} catalog cases to {OUTPUT}")

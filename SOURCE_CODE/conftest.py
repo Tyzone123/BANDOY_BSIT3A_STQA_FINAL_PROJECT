@@ -34,18 +34,20 @@ def driver():
 def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
-    if report.when != "call" or not report.failed:
+    if report.when != "call" or not (report.failed or report.passed):
         return
     browser = item.funcargs.get("driver")
     if browser is None:
         return
     worker = getattr(item.config, "workerinput", {}).get("workerid", "main")
     safe_id = re.sub(r"[^A-Za-z0-9_.-]+", "_", item.nodeid)[:100]
-    path = (Path(__file__).resolve().parent.parent / "SCREENSHOTS" / "failures"
+    folder = "failed" if report.failed else "success"
+    label = "failure" if report.failed else "success"
+    path = (Path(__file__).resolve().parent.parent / "SCREENSHOTS" / folder
             / f"{safe_id}_{worker}_{uuid4().hex}.png")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         if browser.save_screenshot(str(path)):
-            report.sections.append(("failure screenshot", str(path)))
+            report.sections.append((f"{label} screenshot", str(path)))
     except (OSError, WebDriverException) as exc:
-        report.sections.append(("screenshot capture error", str(exc)))
+        report.sections.append((f"{label} screenshot capture error", str(exc)))

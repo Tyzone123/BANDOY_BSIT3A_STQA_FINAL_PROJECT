@@ -61,3 +61,26 @@ def test_continue_shopping_returns_to_inventory(driver, _case_id):
 def test_checkout_button_opens_information_page(driver, _case_id):
     cart_with(driver, [ITEM]).checkout()
     assert "checkout-step-one.html" in driver.current_url
+
+@case_id("TC-CART-009")
+def test_browser_back_from_cart_returns_to_inventory(driver, _case_id):
+    cart_with(driver, [ITEM])
+    CartPage(driver).browser_back()
+    InventoryPage(driver).wait_loaded()
+    assert "inventory.html" in driver.current_url
+
+
+@case_id("TC-CART-010")
+def test_cart_contents_persist_after_browser_back(driver, _case_id):
+    inventory = logged_in(driver)
+    inventory.add_product(ITEM)
+    inventory.open_cart()
+    cart = CartPage(driver)
+    cart.wait_loaded()
+    assert cart.names() == [ITEM]
+    cart.browser_back()
+    inventory.wait_loaded()
+    assert inventory.cart_count() == 1
+    inventory.open_cart()
+    cart.wait_loaded()
+    assert cart.names() == [ITEM]

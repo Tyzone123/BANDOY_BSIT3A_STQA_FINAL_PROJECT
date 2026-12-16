@@ -9,6 +9,15 @@ Chrome, Python, Selenium, Pytest, and SauceDemo. Source is in SOURCE_CODE/; repo
 ## Approach
 Use a function-scoped Chrome fixture, POM classes, explicit waits, unique case IDs, parametrization, and assertions. Run serially for baseline; xdist is optional after confirming browser capacity.
 
+## Schedule
+
+| Phase | Planned activities | Completion evidence |
+|---|---|---|
+| Planning | Confirm scope, accounts, risks, and test cases. | Approved test plan and catalog. |
+| Implementation | Build page objects, fixtures, and automated tests. | Source code and collected case IDs. |
+| Execution | Run the suite, review failures, and retest fixes. | JUnit XML, HTML report, and screenshots. |
+| Reporting | Update the catalog, issue log, summary, and defense materials. | Completed deliverable folder. |
+
 ## Entry and exit
 Entry: dependencies installed, Chrome available, target reachable. Exit: every catalog case has an outcome; each failure is investigated and classified; report and summary reflect actual execution.
 

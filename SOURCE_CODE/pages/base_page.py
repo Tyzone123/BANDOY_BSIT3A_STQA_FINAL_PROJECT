@@ -27,5 +27,8 @@ class BasePage:
     def elements(self, locator):
         return self.wait.until(EC.presence_of_all_elements_located(locator))
 
+    def back(self):
+        self.driver.back()
+
     def url_contains(self, fragment):
         return self.wait.until(EC.url_contains(fragment))

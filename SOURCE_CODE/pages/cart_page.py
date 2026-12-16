@@ -39,6 +39,10 @@ class CartPage(BasePage):
         self.click(self.CONTINUE)
         self.url_contains("inventory.html")
 
+    def browser_back(self):
+        self.back()
+        self.url_contains("inventory.html")
+
     def checkout(self):
         self.click(self.CHECKOUT)
         self.url_contains("checkout-step-one.html")
